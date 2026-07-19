@@ -1,0 +1,19 @@
+<form #organizationForm="ngForm" >
+    <div>
+        <label class="form-label" for="org-name">Organization Name : </label>
+        <input class="form-control" 
+                    type="text" 
+                    id="org-name" 
+                    [(ngModel)]="addOrgForm.name"
+                    #orgName="ngModel"
+                    name="org-name" 
+                    placeholder="Organization Name" 
+                    required>
+    </div>
+    <div *ngIf="orgName.invalid && orgName.touched">
+        <span class="text-danger">Provide Organization Name</span>
+    </div>
+
+    <button *ngIf="!editMode" (click)="createOrganization(organizationForm)" [disabled]="organizationForm.invalid" class="btn btn-primary">Add Organization</button>
+    <button *ngIf="editMode" (click)="updateOrganization(organizationForm)" [disabled]="organizationForm.invalid" class="btn btn-info">Update Organization</button>
+</form>

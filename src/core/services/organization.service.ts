@@ -1,0 +1,36 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { organizationResponse } from '../models/organizationResponse';
+import { Observable } from 'rxjs';
+import { organizationRequest } from '../models/organizationRequest';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class OrganizationService {
+
+  private url:string = 'https://localhost:7172/api/Organization';
+  
+  constructor(private http:HttpClient) { }
+
+  getAllOrg():Observable<organizationResponse[]>{
+    return this.http.get<organizationResponse[]>(`${this.url}`);
+  }
+
+  getOrgById(id:number):Observable<organizationResponse>{
+    return this.http.get<organizationResponse>(`${this.url}/${id}`)
+  }
+  
+  createOrg(request:organizationRequest):Observable<organizationResponse>{
+    return this.http.post<organizationResponse>(`${this.url}`,request);
+  }
+
+  updateOrg(id:number,request:organizationRequest):Observable<void>{
+    return this.http.put<void>(`${this.url}/${id}`,request);
+  }
+
+  deleteOrg(id:number):Observable<void>{
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
+
+}

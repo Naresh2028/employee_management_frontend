@@ -1,0 +1,46 @@
+import { Component, OnInit } from '@angular/core';
+import { organizationResponse } from 'src/core/models/organizationResponse';
+import { OrganizationService } from 'src/core/services/organization.service';
+
+@Component({
+  selector: 'app-list-organization',
+  templateUrl: './list-organization.component.html',
+  styleUrls: ['./list-organization.component.css'],
+})
+export class ListOrganizationComponent implements OnInit {
+  listOrgs: organizationResponse[] = [];
+  errorMessage: string = '';
+
+  constructor(private orgService: OrganizationService) {}
+
+  ngOnInit(): void {
+    this.getAll();
+  }
+
+  getAll(): void {
+    this.orgService.getAllOrg().subscribe({
+      next: (res) => {
+        this.listOrgs = res;
+      },
+      error: (err) => {
+        alert('Something went wrong');
+        console.error(err);
+      },
+    });
+  }
+
+  deleteOrganization(id: number) {
+    if (confirm('Are you sure want delete Organization')) {
+      this.orgService.deleteOrg(id).subscribe({
+        next: () => {
+          this.getAll();
+        },
+        error: (err) => {
+          console.error(err);
+          this.errorMessage = err.message;
+          alert(`something went wrong! ${this.errorMessage}`);
+        },
+      });
+    }
+  }
+}

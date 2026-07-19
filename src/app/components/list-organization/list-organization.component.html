@@ -1,0 +1,47 @@
+<ng-container *ngIf="listOrgs.length > 0; else noData">
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Organizations</h3>
+
+      <a routerLink="/organizations/new" class="btn btn-success">
+        + Add Organization
+      </a>
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th style="width: 80px">ID</th>
+          <th>Organization Name</th>
+          <th style="width: 180px">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let org of listOrgs">
+          <td>{{ org.id }}</td>
+          <td>{{ org.name }}</td>
+          <td>
+            <a
+              [routerLink]="['/organizations/edit', org.id]"
+              class="btn btn-warning btn-sm me-2"
+            >
+              Edit
+            </a>
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="deleteOrganization(org.id)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ng-container>
+
+<ng-template #noData>
+  <p>No organizations found.</p>
+</ng-template>
+
