@@ -4,12 +4,13 @@ import { organizationResponse } from '../models/organizationResponse';
 import { Observable, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { organizationRequest } from '../models/organizationRequest';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class OrganizationService {
-  private url: string = 'https://localhost:7172/api/Organization';
+  private url: string = `${environment.apiUrl}/Organization`;
 
   constructor(private http: HttpClient) {}
 
