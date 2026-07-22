@@ -1,4 +1,6 @@
 export interface organizationResponse {
     id:number,
-    name:string
+    name:string,
+    createdAt:string,
+    modifiedAt:string
 }

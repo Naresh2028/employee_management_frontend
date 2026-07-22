@@ -1,36 +1,55 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { organizationResponse } from '../models/organizationResponse';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { map, catchError } from 'rxjs/operators';
 import { organizationRequest } from '../models/organizationRequest';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class OrganizationService {
+  private url: string = 'https://localhost:7172/api/Organization';
 
-  private url:string = 'https://localhost:7172/api/Organization';
-  
-  constructor(private http:HttpClient) { }
+  constructor(private http: HttpClient) {}
 
-  getAllOrg():Observable<organizationResponse[]>{
-    return this.http.get<organizationResponse[]>(`${this.url}`);
+  getAllOrg(): Observable<organizationResponse[]> {
+    return this.http.get<organizationResponse[]>(`${this.url}`).pipe(
+      map((orgs) =>
+        orgs.map((o) => ({
+          ...o,
+          name: o.name.toUpperCase(),
+        })),
+      ),
+
+      catchError((error) => {
+        console.error(error);
+        return of([]);
+      }),
+    );
   }
 
-  getOrgById(id:number):Observable<organizationResponse>{
-    return this.http.get<organizationResponse>(`${this.url}/${id}`)
-  }
-  
-  createOrg(request:organizationRequest):Observable<organizationResponse>{
-    return this.http.post<organizationResponse>(`${this.url}`,request);
+  getOrgById(id: number): Observable<organizationResponse> {
+    return this.http.get<organizationResponse>(`${this.url}/${id}`);
   }
 
-  updateOrg(id:number,request:organizationRequest):Observable<void>{
-    return this.http.put<void>(`${this.url}/${id}`,request);
+  createOrg(request: organizationRequest): Observable<organizationResponse> {
+    return this.http.post<organizationResponse>(`${this.url}`, request);
   }
 
-  deleteOrg(id:number):Observable<void>{
+  updateOrg(id: number, request: organizationRequest): Observable<void> {
+    return this.http.put<void>(`${this.url}/${id}`, request);
+  }
+
+  deleteOrg(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
 
+  searchOrganization(searchText: string): Observable<organizationResponse[]> {
+
+    return this.http.get<organizationResponse[]>(
+        `${this.url}/search?name=${searchText}`
+    );
+
+}
 }
