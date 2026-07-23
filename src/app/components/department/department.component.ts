@@ -1,0 +1,94 @@
+import { Component, OnInit } from '@angular/core';
+import { NgForm } from '@angular/forms';
+import { Router, ActivatedRoute } from '@angular/router';
+import { createDepartmentRequest } from 'src/core/models/department/createDepartmentRequest';
+import { updateDepartmentRequest } from 'src/core/models/department/updateDepartmentRequest';
+import { DepartmentService } from 'src/core/services/department.service';
+
+@Component({
+  selector: 'app-department',
+  templateUrl: './department.component.html',
+  styleUrls: ['./department.component.css'],
+})
+export class DepartmentComponent implements OnInit {
+  public editMode = false;
+  private departmentId = 0;
+  public errorMessage = '';
+
+  constructor(
+    private departmentService: DepartmentService,
+    private router: Router,
+    private activatedRoute: ActivatedRoute,
+  ) {}
+
+  ngOnInit(): void {
+    this.departmentId = Number(this.activatedRoute.snapshot.paramMap.get('id'));
+
+    this.departmentRequest.orgId = Number(
+      this.activatedRoute.snapshot.paramMap.get('orgId'),
+    );
+
+    if (this.departmentId) {
+      this.departmentService.getById(this.departmentId).subscribe({
+        next: (res) => {
+          this.departmentRequest.name = res.name;
+          this.departmentRequest.headOfDepartment = res.headOfDepartment;
+
+          this.editMode = true;
+        },
+        error: (err) => {
+          console.error(err);
+          alert('Unable to load Department');
+        },
+      });
+    }
+  }
+
+  departmentRequest: createDepartmentRequest = {
+    name: '',
+    headOfDepartment: '',
+    orgId: 0,
+  };
+
+  createDepartment(form: NgForm): void {
+    if (form.valid) {
+      this.departmentService.create(this.departmentRequest).subscribe({
+        next: () => {
+          alert('Added Successfully');
+          form.reset();
+          this.navigationToList();
+        },
+        error: (err) => {
+          console.error(err);
+          this.errorMessage = err.message;
+          alert(`Something went wrong! ${this.errorMessage}`);
+        },
+      });
+    }
+  }
+
+  updateDepartment(form: NgForm): void {
+    if (form.valid) {
+      const request: updateDepartmentRequest = {
+        name: this.departmentRequest.name,
+        headOfDepartment: this.departmentRequest.headOfDepartment,
+      };
+
+      this.departmentService.update(this.departmentId, request).subscribe({
+        next: () => {
+          alert('Updated Successfully');
+          this.navigationToList();
+        },
+        error: (err) => {
+          console.error(err);
+          this.errorMessage = err.message;
+          alert(`Something went wrong! ${this.errorMessage}`);
+        },
+      });
+    }
+  }
+
+  navigationToList(): void {
+    this.router.navigate(['/departments', this.departmentRequest.orgId]);
+  }
+}

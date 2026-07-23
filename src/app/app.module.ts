@@ -6,12 +6,16 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ListOrganizationComponent } from './components/list-organization/list-organization.component';
 import { OrganizationComponent } from './components/organization/organization.component';
+import { ListDepartmentComponent } from './components/list-department/list-department.component';
+import { DepartmentComponent } from './components/department/department.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     ListOrganizationComponent,
-    OrganizationComponent
+    OrganizationComponent,
+    ListDepartmentComponent,
+    DepartmentComponent
   ],
   imports: [
     BrowserModule,

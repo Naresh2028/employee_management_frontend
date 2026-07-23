@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { organizationRequest } from 'src/core/models/organizationRequest';
-import { organizationResponse } from 'src/core/models/organizationResponse';
+import { organizationRequest } from 'src/core/models/organization/organizationRequest';
+import { organizationResponse } from 'src/core/models/organization/organizationResponse';
 import { OrganizationService } from 'src/core/services/organization.service';
 
 @Component({

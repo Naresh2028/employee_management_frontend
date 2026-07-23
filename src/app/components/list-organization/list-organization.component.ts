@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { organizationResponse } from 'src/core/models/organizationResponse';
+import { organizationResponse } from 'src/core/models/organization/organizationResponse';
 import { OrganizationService } from 'src/core/services/organization.service';
 
 @Component({

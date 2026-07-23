@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { organizationResponse } from '../models/organizationResponse';
+import { organizationResponse } from '../models/organization/organizationResponse';
 import { Observable, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
-import { organizationRequest } from '../models/organizationRequest';
+import { organizationRequest } from '../models/organization/organizationRequest';
 import { environment } from 'src/environments/environment';
 
 @Injectable({

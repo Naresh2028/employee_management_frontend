@@ -1,0 +1,53 @@
+<form #departmentForm="ngForm">
+
+    <div class="mb-3">
+        <label class="form-label" for="dept-name">Department Name :</label>
+        <input
+            class="form-control"
+            type="text"
+            id="dept-name"
+            [(ngModel)]="departmentRequest.name"
+            #deptName="ngModel"
+            name="dept-name"
+            placeholder="Department Name"
+            required>
+    </div>
+
+    <div *ngIf="deptName.invalid && deptName.touched">
+        <span class="text-danger">Provide Department Name</span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="head-name">Head Of Department :</label>
+        <input
+            class="form-control"
+            type="text"
+            id="head-name"
+            [(ngModel)]="departmentRequest.headOfDepartment"
+            #headOfDepartment="ngModel"
+            name="head-name"
+            placeholder="Head Of Department"
+            required>
+    </div>
+
+    <div *ngIf="headOfDepartment.invalid && headOfDepartment.touched">
+        <span class="text-danger">Provide Head Of Department</span>
+    </div>
+
+    <button
+        *ngIf="!editMode"
+        class="btn btn-primary"
+        [disabled]="departmentForm.invalid"
+        (click)="createDepartment(departmentForm)">
+        Add Department
+    </button>
+
+    <button
+        *ngIf="editMode"
+        class="btn btn-info"
+        [disabled]="departmentForm.invalid"
+        (click)="updateDepartment(departmentForm)">
+        Update Department
+    </button>
+
+</form>
