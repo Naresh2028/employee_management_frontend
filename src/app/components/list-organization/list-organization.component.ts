@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { organizationResponse } from 'src/core/models/organization/organizationResponse';
 import { OrganizationService } from 'src/core/services/organization.service';
+import {finalize} from 'rxjs/operators';
 
 @Component({
   selector: 'app-list-organization',
@@ -10,6 +11,8 @@ import { OrganizationService } from 'src/core/services/organization.service';
 export class ListOrganizationComponent implements OnInit {
   listOrgs: organizationResponse[] = [];
   errorMessage: string = '';
+  isLoading:boolean = false;
+  
 
   constructor(private orgService: OrganizationService) {}
 
@@ -18,7 +21,12 @@ export class ListOrganizationComponent implements OnInit {
   }
 
   getAll(): void {
-    this.orgService.getAllOrg().subscribe({
+    
+    this.isLoading = true;
+
+    this.orgService.getAllOrg()
+    .pipe(finalize(() => this.isLoading = false ))
+    .subscribe({
       next: (res) => {
         this.listOrgs = res;
       },
