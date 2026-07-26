@@ -12,7 +12,7 @@ import { DepartmentService } from 'src/core/services/department.service';
 })
 export class DepartmentComponent implements OnInit {
   public editMode = false;
-  private orgId = 0;
+  public orgId = 0;
   private departmentId = 0;
   public errorMessage = '';
 
