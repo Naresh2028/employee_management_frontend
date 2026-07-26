@@ -1,6 +1,154 @@
+<style>
+    .about-panel {
+        max-width: 640px;
+        margin: 32px auto;
+        padding: 24px 28px;
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        color: #1a1a1a;
+    }
 
-<h2>Title {{title}}</h2>
+    .about-panel h2 {
+        margin-top: 0;
+        font-size: 20px;
+    }
 
-<button class="btn btn-primary" routerLink="organizations">Show organizations</button>
+    .about-panel h3 {
+        font-size: 15px;
+        margin-bottom: 8px;
+        margin-top: 20px;
+        color: #333;
+    }
+
+    .about-panel p,
+    .about-panel li {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #444;
+    }
+
+    .about-panel ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+    .stack-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 20px;
+    }
+
+    .stack-item {
+        display: flex;
+        flex-direction: column;
+        font-size: 13px;
+    }
+
+    .stack-label {
+        font-weight: 600;
+        color: #2563eb;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .repo-links {
+        display: flex;
+        gap: 16px;
+        margin-top: 8px;
+    }
+
+    .repo-links a {
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .repo-links a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+        .stack-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+
+
+<header class="app-header d-flex flex-column align-items-center text-center my-4">
+    <h1 class="mb-3">{{title}}</h1>
+    <button class="btn btn-primary" routerLink="organizations">Show organizations</button>
+</header>
 
 <router-outlet></router-outlet>
+
+
+<section class="about-panel" *ngIf="isHomePage">
+    <h2>About This Project</h2>
+
+    <p>
+        A full-stack employee management system, built and deployed end-to-end
+        to demonstrate real-world CRUD, relational data modeling, and cloud deployment.
+    </p>
+
+    <h3>Currently, What it does</h3>
+    <ul>
+        <li>Create, update, and delete <strong>Organizations</strong></li>
+        <li>Create, update, and deactivate <strong>Departments</strong></li>
+        <li>Each Organization can have multiple Departments a <strong>one-to-many relationship</strong></li>
+    </ul>
+
+    <h3>Tech stack</h3>
+    <div class="stack-grid">
+        <div class="stack-item">
+            <span class="stack-label">Backend</span>
+            <span>.NET Core 8 Web API, EF Core</span>
+        </div>
+        <div class="stack-item">
+            <span class="stack-label">Frontend</span>
+            <span>Angular 12</span>
+        </div>
+        <div class="stack-item">
+            <span class="stack-label">Database</span>
+            <span>SQL Server Database Docker container</span>
+        </div>
+        <div class="stack-item">
+            <span class="stack-label">Hosting</span>
+            <ul>
+                <li>Azure App Service (API)</li>
+                <li>Azure Static Web Apps (frontend)</li>
+                <li>Azure Database (database)</li>
+            </ul>
+
+        </div>
+
+        <div class="stack-item">
+            <span class="stack-label">CI/CD</span>
+            <span>GitHub Actions automatic build &amp; deploy on push</span>
+        </div>
+
+        <div class="stack-item p-3 border rounded shadow-sm bg-light text-center my-3">
+            <span class="stack-label text-muted small fw-bold text-uppercase d-block mb-2">
+                Source Code (Click to view)
+            </span>
+            <div class="repo-links d-flex justify-content-center gap-2 flex-wrap">
+                <a href="https://github.com/Naresh2028/employee_management_frontend" target="_blank" rel="noopener"
+                    class="btn btn-outline-light btn-sm rounded-pill px-3 shadow-sm">
+                    <i class="bi bi-github me-1"></i> Frontend Repository
+                </a>
+                <a href="https://github.com/Naresh2028/employee_management_backend" target="_blank" rel="noopener"
+                    class="btn btn-light btn-sm rounded-pill px-3 shadow-sm">
+                    <i class="bi bi-github me-1"></i> Backend Repository
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+
+</section>

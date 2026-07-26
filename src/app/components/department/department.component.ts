@@ -12,6 +12,7 @@ import { DepartmentService } from 'src/core/services/department.service';
 })
 export class DepartmentComponent implements OnInit {
   public editMode = false;
+  private orgId = 0;
   private departmentId = 0;
   public errorMessage = '';
 
@@ -23,13 +24,14 @@ export class DepartmentComponent implements OnInit {
 
   ngOnInit(): void {
     this.departmentId = Number(this.activatedRoute.snapshot.paramMap.get('id'));
-
     this.departmentRequest.orgId = Number(
       this.activatedRoute.snapshot.paramMap.get('orgId'),
     );
 
+    this.orgId = this.departmentRequest.orgId;
+
     if (this.departmentId) {
-      this.departmentService.getById(this.departmentId).subscribe({
+      this.departmentService.getById(this.orgId,this.departmentId).subscribe({
         next: (res) => {
           this.departmentRequest.name = res.name;
           this.departmentRequest.headOfDepartment = res.headOfDepartment;

@@ -14,12 +14,12 @@ export class DepartmentService {
 
   constructor(private http: HttpClient) { }
 
-  getAll(): Observable<departmentResponse[]> {
-    return this.http.get<departmentResponse[]>(this.url);
+  getAll(orgId:number): Observable<departmentResponse[]> {
+    return this.http.get<departmentResponse[]>(`${this.url}/${orgId}`);
   }
 
-  getById(id: number): Observable<departmentResponse> {
-    return this.http.get<departmentResponse>(`${this.url}/${id}`);
+  getById(orgId: number,id:number): Observable<departmentResponse> {
+    return this.http.get<departmentResponse>(`${this.url}/${orgId}/${id}`);
   }
 
   create(request: createDepartmentRequest): Observable<departmentResponse> {

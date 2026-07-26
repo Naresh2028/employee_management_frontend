@@ -1,12 +1,6 @@
 <ng-container *ngIf="listDepartments.length > 0; else noData">
   <div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h3>Departments</h3>
 
-      <a [routerLink]="['/department',orgId,'new']" class="btn btn-success">
-        + Add Department
-      </a>
-    </div>
 
     <table class="table table-bordered table-hover align-middle">
       <thead class="table-dark">
@@ -53,6 +47,12 @@
   </div>
 </ng-container>
 
+
 <ng-template #noData>
-  <p>No departments found.</p>
+  <div class="d-flex flex-column align-items-center justify-content-center text-center w-100 my-5">
+    <p class="text-muted fs-5 mb-3">No departments found.</p>
+    <a [routerLink]="['/department',orgId,'new']" class="btn btn-outline-success">
+      <i class="bi bi-plus-lg me-1"></i> Add Your First Department
+    </a>
+  </div>
 </ng-template>

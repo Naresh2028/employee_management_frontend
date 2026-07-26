@@ -21,11 +21,11 @@ export class ListDepartmentComponent implements OnInit {
   ngOnInit(): void {
     this.orgId = Number(this.route.snapshot.paramMap.get('orgId'));
     console.log(this.orgId)
-    this.getAll();
+    this.getAll(this.orgId);
   }
 
-  getAll(): void {
-    this.departmentService.getAll().subscribe({
+  getAll(orgId:number): void {
+    this.departmentService.getAll(orgId).subscribe({
       next: (res) => {
         this.listDepartments = res;
       },
@@ -38,7 +38,7 @@ export class ListDepartmentComponent implements OnInit {
 
   toggleStatus(dept: departmentResponse): void {
     this.departmentService.updateStatus(dept.id, !dept.isActive).subscribe({
-      next: () => this.getAll(),
+      next: () => this.getAll(this.orgId),
       error: (err) => {
         console.error(err);
         alert('Something went wrong');
