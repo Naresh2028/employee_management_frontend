@@ -15,6 +15,7 @@ export class DepartmentComponent implements OnInit {
   public orgId = 0;
   private departmentId = 0;
   public errorMessage = '';
+  public hasError = false;
 
   constructor(
     private departmentService: DepartmentService,
@@ -33,14 +34,17 @@ export class DepartmentComponent implements OnInit {
     if (this.departmentId) {
       this.departmentService.getById(this.orgId,this.departmentId).subscribe({
         next: (res) => {
+          this.hasError = false;
+          this.errorMessage = '';
           this.departmentRequest.name = res.name;
           this.departmentRequest.headOfDepartment = res.headOfDepartment;
 
           this.editMode = true;
         },
         error: (err) => {
+          this.hasError = true;
           console.error(err);
-          alert('Unable to load Department');
+          this.errorMessage = err.error?.Message ?? "Something went wrong. Please try again.";
         },
       });
     }
@@ -56,14 +60,16 @@ export class DepartmentComponent implements OnInit {
     if (form.valid) {
       this.departmentService.create(this.departmentRequest).subscribe({
         next: () => {
+          this.hasError = false;
+          this.errorMessage = '';
           alert('Added Successfully');
-          form.reset();
           this.navigationToList();
+          form.reset();
         },
         error: (err) => {
+          this.hasError = true;
           console.error(err);
-          this.errorMessage = err.message;
-          alert(`Something went wrong! ${this.errorMessage}`);
+          this.errorMessage = err.error?.Message ?? "Something went wrong. Please try again.";
         },
       });
     }
@@ -78,13 +84,15 @@ export class DepartmentComponent implements OnInit {
 
       this.departmentService.update(this.departmentId, request).subscribe({
         next: () => {
+          this.hasError = false;
+          this.errorMessage = '';
           alert('Updated Successfully');
           this.navigationToList();
         },
         error: (err) => {
+          this.hasError = true;
           console.error(err);
-          this.errorMessage = err.message;
-          alert(`Something went wrong! ${this.errorMessage}`);
+          this.errorMessage = err.error?.Message?? "Something went wrong. Please try again.";
         },
       });
     }

@@ -21,12 +21,7 @@ export class OrganizationService {
           ...o,
           name: o.name.toUpperCase(),
         })),
-      ),
-
-      catchError((error) => {
-        console.error(error);
-        return of([]);
-      }),
+      )
     );
   }
 
