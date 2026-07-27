@@ -82,7 +82,9 @@
 
 <header class="app-header d-flex flex-column align-items-center text-center my-4">
     <h1 class="mb-3">{{title}}</h1>
-    <button class="btn btn-primary" routerLink="organizations">Show organizations</button>
+    <button class="btn btn-primary" routerLink="organizations">Explore Organizations</button>
+    <p style="color:red;" *ngIf="isHomePage">Note: This applicaiton hosted on the <strong> Azure Free tier</strong>. 
+        The first API request will take a few seconds data due to an <strong>API Service cold start</strong></p>
 </header>
 
 <router-outlet></router-outlet>

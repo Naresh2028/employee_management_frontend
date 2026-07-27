@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { organizationResponse } from 'src/core/models/organization/organizationResponse';
 import { OrganizationService } from 'src/core/services/organization.service';
-import {finalize} from 'rxjs/operators';
+import { delay, tap, finalize, take, retryWhen } from 'rxjs/operators';
 
 @Component({
   selector: 'app-list-organization',
@@ -10,9 +10,11 @@ import {finalize} from 'rxjs/operators';
 })
 export class ListOrganizationComponent implements OnInit {
   listOrgs: organizationResponse[] = [];
+  isLoading: boolean = false;
+  hasError: boolean = false;
   errorMessage: string = '';
-  isLoading:boolean = false;
-  
+  retryCount = 0;
+
 
   constructor(private orgService: OrganizationService) {}
 
@@ -21,20 +23,40 @@ export class ListOrganizationComponent implements OnInit {
   }
 
   getAll(): void {
-    
     this.isLoading = true;
+    this.errorMessage = '';
+    this.hasError = false;
+    this.orgService
+      .getAllOrg()
+      .pipe(
+        finalize(() => (this.isLoading = false)),
+        retryWhen((err) =>
+          err.pipe(
+            tap(() => {
+              
+              this.errorMessage =
+                'The backend is starting (Azure Free Tier). Retrying in 3 seconds...';
+            }),
+            delay(3000),
+            take(1), // Retry only once for Azure Free Tier cold start
+          ),
+        ),
+      )
+      .subscribe({
+        next: (res) => {
+          this.errorMessage = '';
+          this.hasError = false;
+          this.listOrgs = res;
+        },
+        error: (err) => {
+          console.error(err);
+          this.listOrgs = [];
 
-    this.orgService.getAllOrg()
-    .pipe(finalize(() => this.isLoading = false ))
-    .subscribe({
-      next: (res) => {
-        this.listOrgs = res;
-      },
-      error: (err) => {
-        alert('Something went wrong');
-        console.error(err);
-      },
-    });
+          this.hasError = true;
+          this.errorMessage =
+            'Unable to load API data, please refresh the browser page';
+        },
+      });
   }
 
   deleteOrganization(id: number) {
