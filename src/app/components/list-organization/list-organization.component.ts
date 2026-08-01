@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { organizationResponse } from 'src/core/models/organization/organizationResponse';
 import { OrganizationService } from 'src/core/services/organization.service';
-import { delay, tap, finalize, take, retryWhen } from 'rxjs/operators';
+import { delay, tap, finalize, take, retryWhen, scan } from 'rxjs/operators';
 
 @Component({
   selector: 'app-list-organization',
@@ -28,22 +28,9 @@ export class ListOrganizationComponent implements OnInit {
     this.hasError = false;
     this.orgService
       .getAllOrg()
-      .pipe(
-        finalize(() => (this.isLoading = false)),
-        retryWhen((err) =>
-          err.pipe(
-            tap(() => {
-              
-              this.errorMessage =
-                'The backend is starting (Azure Free Tier). Retrying in 3 seconds...';
-            }),
-            delay(3000),
-            take(1), // Retry only once for Azure Free Tier cold start
-          ),
-        ),
-      )
       .subscribe({
         next: (res) => {
+          this.isLoading = false;
           this.errorMessage = '';
           this.hasError = false;
           this.listOrgs = res;
@@ -51,11 +38,11 @@ export class ListOrganizationComponent implements OnInit {
         error: (err) => {
           console.error(err);
           this.listOrgs = [];
-
+          this.isLoading = false;
           this.hasError = true;
           this.errorMessage =
             'Unable to load API data, please refresh the browser page';
-        },
+        } 
       });
   }
 

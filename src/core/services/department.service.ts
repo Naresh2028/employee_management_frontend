@@ -10,16 +10,18 @@ import { updateDepartmentRequest } from '../models/department/updateDepartmentRe
   providedIn: 'root',
 })
 export class DepartmentService {
-  private url = `${environment.apiUrl}/Department`;
+  private url = `${environment.apiUrl}/organizations/Department`;
 
   constructor(private http: HttpClient) { }
 
   getAll(orgId:number): Observable<departmentResponse[]> {
-    return this.http.get<departmentResponse[]>(`${this.url}/${orgId}`);
+    const params = new HttpParams().set('orgId',orgId.toString());
+    
+    return this.http.get<departmentResponse[]>(`${this.url}`,{params});
   }
 
-  getById(orgId: number,id:number): Observable<departmentResponse> {
-    return this.http.get<departmentResponse>(`${this.url}/${orgId}/${id}`);
+  getById(id:number): Observable<departmentResponse> {
+    return this.http.get<departmentResponse>(`${this.url}/${id}`);
   }
 
   create(request: createDepartmentRequest): Observable<departmentResponse> {

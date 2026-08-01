@@ -1,74 +1,99 @@
+
 <div class="container mt-4">
-  <!-- Page Header & Action Bar -->
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h3 class="fw-bold m-0">Organizations</h3>
-    </div>
-    <a routerLink="/organizations/new" class="btn btn-success shadow-sm">
-      <i class="bi bi-plus-lg me-1"></i> Add Organization
-    </a>
+
+  <!-- Navigation -->
+  <div class="mb-3">
+    <button class="btn btn-outline-secondary" routerLink="/">
+      <i class="bi bi-arrow-left me-1"></i>
+      Back to Home
+    </button>
   </div>
 
-  <!-- Data Table View -->
-  <ng-container *ngIf="!isLoading && !hasError" >
-    <div *ngIf="listOrgs.length > 0 ; else noData">
-          <div class="card shadow-sm border-0">
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-          <thead class="table-dark">
-            <tr>
-              <th style="width: 80px" class="ps-3">ID</th>
-              <th>Organization Name</th>
-              <th style="width: 260px" class="text-end pe-3">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let org of listOrgs">
-              <td class="fw-bold text-secondary ps-3">{{ org.id }}</td>
-              <td>{{ org.name }}</td>
-              <td class="text-end pe-3">
-                <div class="btn-group btn-group-sm" role="group" aria-label="Organization actions">
-                  <a [routerLink]="['/departments', org.id]" class="btn btn-outline-primary" title="View Departments">
-                    <i class="bi bi-building me-1"></i> Departments
-                  </a>
-                  <a [routerLink]="['/organizations/edit', org.id]" class="btn btn-outline-warning text-dark"
-                    title="Edit Organization">
-                    <i class="bi bi-pencil me-1"></i> Edit
-                  </a>
-                  <button class="btn btn-outline-danger" (click)="deleteOrganization(org.id)"
-                    title="Delete Organization">
-                    <i class="bi bi-trash me-1"></i> Delete
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+  <ng-container *ngIf="!isLoading && !hasError">
+    <!-- Page Header & Action Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+      <div>
+        <h2 class="fw-bold mb-1">Organizations</h2>
+        <p class="text-muted mb-0">
+          Manage organizations and their departments.
+        </p>
       </div>
-    
+
+      <a routerLink="/organizations/new" class="btn btn-success">
+
+        <i class="bi bi-plus-lg me-1"></i>
+        Add Organization
+
+      </a>
+
     </div>
-    </div>
+    <!-- Data Table View -->
+    <ng-container *ngIf="!isLoading && !hasError">
+      <div *ngIf="listOrgs.length > 0 ; else noData">
+        <div class="card shadow-sm border-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th style="width: 80px" class="ps-3">ID</th>
+                  <th>Organization Name</th>
+                  <th style="width: 260px" class="text-end pe-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let org of listOrgs">
+                  <td class="fw-bold text-secondary ps-3">{{ org.id }}</td>
+                  <td>{{ org.name }}</td>
+                  <td class="text-end pe-3">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Organization actions">
+                      <a [routerLink]="['/departments', org.id]" class="btn btn-outline-primary"
+                        title="View Departments">
+                        <i class="bi bi-building me-1"></i> Departments
+                      </a>
+                      <a [routerLink]="['/organizations/edit', org.id]" class="btn btn-outline-warning text-dark"
+                        title="Edit Organization">
+                        <i class="bi bi-pencil me-1"></i> Edit
+                      </a>
+                      <button class="btn btn-outline-danger" (click)="deleteOrganization(org.id)"
+                        title="Delete Organization">
+                        <i class="bi bi-trash me-1"></i> Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+    </ng-container>
+
+    <!-- Empty State View -->
+
+    <ng-template #noData>
+      <div class="card border-0 shadow-sm rounded-3 my-4">
+        <div class="card-body text-center p-5">
+          <i class="bi bi-building-exclamation text-secondary opacity-50 display-4 d-block mb-3"></i>
+          <h5 class="fw-semibold text-dark mb-2">No Organizations Found</h5>
+        </div>
+      </div>
+    </ng-template>
 
   </ng-container>
-
-
-  <!-- Empty State View -->
-
-  <ng-template #noData>
-    <div class="card border-0 shadow-sm rounded-3 my-4">
-      <div class="card-body text-center p-5">
-        <i class="bi bi-building-exclamation text-secondary opacity-50 display-4 d-block mb-3"></i>
-        <h5 class="fw-semibold text-dark mb-2">No Organizations Found</h5>
-      </div>
-    </div>
-  </ng-template>
 
 </div>
 
 <!-- Loading View -->
 <div *ngIf="isLoading">
   <div class="card-body text-center p-5">
-    <i class="bi bi-building-exclamation text-secondary opacity-50 display-4 d-block mb-3"></i>
+
+    <div class="spinner-border text-primary mb-3" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+
     <h5 class="fw-semibold text-dark mb-2">{{errorMessage || 'Loading data, Please wait...'}}</h5>
   </div>
 </div>
@@ -77,17 +102,27 @@
 <div *ngIf="hasError" class="card border-0 shadow-sm rounded-3 my-4">
   <div class="card-body text-center p-5">
 
-    <i class="bi bi-exclamation-triangle-fill text-danger display-4 mb-3 d-block"></i>
+    <div class="alert alert-danger d-flex align-items-center rounded-3 shadow-sm" role="alert">
 
-    <h5 class="mb-2">
-      Unable to load organizations
-    </h5>
+      <i class="bi bi-exclamation-triangle-fill fs-3 me-3"></i>
 
-    <p class="text-muted">
-      {{ errorMessage }}
-    </p>
+      <div class="text-start">
+        <h5 class="mb-1">Unable to load organizations</h5>
 
-    <button class="btn btn-primary mt-2" (click)="getAll()"> Retry </button>
+        <p class="mb-2 text-muted">
+          {{ errorMessage }}
+        </p>
+
+      </div>
+
+    </div>
+
+    <button class="btn btn-primary mt-3" (click)="getAll()">
+
+      <i class="bi bi-arrow-clockwise me-1"></i>
+      Retry
+
+    </button>
 
   </div>
 </div>

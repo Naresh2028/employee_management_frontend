@@ -1,5 +1,14 @@
 <div class="container mt-4">
+
+  <!-- Navigation -->
+  <div class="mb-3">
+    <button class="btn btn-outline-secondary" routerLink="/organizations">
+      <i class="bi bi-arrow-left me-1"></i>
+      Back to organizations
+    </button>
+  </div>
   <div class="card shadow-sm">
+
     <div class="card-header">
       <h4 class="mb-0">
         {{ editMode ? 'Update Organization' : 'Add Organization' }}
@@ -7,60 +16,59 @@
     </div>
 
     <div class="card-body">
-      <form #organizationForm="ngForm">
 
+      <form #organizationForm="ngForm" novalidate
+        (ngSubmit)="editMode ? updateOrganization(organizationForm) : createOrganization(organizationForm)">
+
+        <!-- Organization Name -->
         <div class="mb-3">
+
           <label for="org-name" class="form-label">
             Organization Name
           </label>
 
-          <input
-            type="text"
-            id="org-name"
-            name="org-name"
-            class="form-control"
-            placeholder="Enter organization name"
-            [(ngModel)]="addOrgForm.name"
-            #orgName="ngModel"
-            required>
+          <input type="text" id="org-name" name="name" class="form-control" placeholder="e.g. Microsoft"
+            [(ngModel)]="addOrgForm.name" #orgName="ngModel" required minlength="3" maxlength="100" autofocus>
 
-          <div
-            class="text-danger mt-1"
-            *ngIf="orgName.invalid && orgName.touched">
-            Organization name is required.
+          <div class="text-danger mt-1" *ngIf="orgName.invalid && orgName.touched">
+
+            <div *ngIf="orgName.errors?.['required']">
+              Organization name is required.
+            </div>
+
+            <div *ngIf="orgName.errors?.['minlength']">
+              Minimum 3 characters required.
+            </div>
+
+            <div *ngIf="orgName.errors?.['maxlength']">
+              Maximum 100 characters allowed.
+            </div>
+
           </div>
+
         </div>
 
+        <!-- Buttons -->
         <div class="d-flex gap-2">
 
-          <button
-            *ngIf="!editMode"
-            type="button"
-            class="btn btn-success"
-            [disabled]="organizationForm.invalid"
-            (click)="createOrganization(organizationForm)">
-            Add Organization
+          <button type="submit" class="btn" [ngClass]="editMode ? 'btn-primary' : 'btn-success'"
+            [disabled]="organizationForm.invalid">
+
+            {{ editMode ? 'Update Organization' : 'Add Organization' }}
+
           </button>
 
-          <button
-            *ngIf="editMode"
-            type="button"
-            class="btn btn-primary"
-            [disabled]="organizationForm.invalid"
-            (click)="updateOrganization(organizationForm)">
-            Update Organization
-          </button>
+          <button type="button" class="btn btn-secondary" routerLink="/organizations">
 
-          <button
-            type="button"
-            class="btn btn-secondary"
-            routerLink="/organizations">
             Cancel
+
           </button>
 
         </div>
 
       </form>
+
     </div>
+
   </div>
 </div>

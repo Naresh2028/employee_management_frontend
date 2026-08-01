@@ -14,6 +14,7 @@ const routes: Routes = [
   {path:'department/:orgId/new',component:DepartmentComponent},
   {path:'department/:orgId/edit/:id',component:DepartmentComponent},
   {path:'departments/:orgId',component:ListDepartmentComponent}
+  
 ];
 
 @NgModule({

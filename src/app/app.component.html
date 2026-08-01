@@ -80,11 +80,12 @@
 
 
 
-<header class="app-header d-flex flex-column align-items-center text-center my-4">
+<header class="app-header d-flex flex-column align-items-center text-center my-4" *ngIf="isHomePage">
     <h1 class="mb-3">{{title}}</h1>
     <button class="btn btn-primary" routerLink="organizations">Explore Organizations</button>
-    <p style="color:red;" *ngIf="isHomePage">Note: This applicaiton hosted on the <strong> Azure Free tier</strong>. 
-        The first API request will take a few seconds data due to an <strong>API Service cold start</strong></p>
+
+    <p style="color:red;" *ngIf="isHomePage">Note: This applicaiton hosted on the <strong> Azure Free tier</strong>.
+        The first API request will take a few seconds due to an <strong>API Service cold start</strong></p>
 </header>
 
 <router-outlet></router-outlet>
@@ -92,6 +93,7 @@
 
 <section class="about-panel" *ngIf="isHomePage">
     <h2>About This Project</h2>
+
 
     <p>
         A full-stack employee management system, built and deployed end-to-end

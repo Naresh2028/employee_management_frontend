@@ -32,7 +32,7 @@ export class DepartmentComponent implements OnInit {
     this.orgId = this.departmentRequest.orgId;
 
     if (this.departmentId) {
-      this.departmentService.getById(this.orgId,this.departmentId).subscribe({
+      this.departmentService.getById(this.departmentId).subscribe({
         next: (res) => {
           this.hasError = false;
           this.errorMessage = '';
